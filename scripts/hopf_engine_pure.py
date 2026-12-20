@@ -6,6 +6,10 @@ def evaluate_hopf_holonomy_pure(num_trajectories: int = 1000, steps: int = 500) 
     Executes parallel Non-Abelian gauge trajectories on S3 -> S2 via unrolled 
     quaternionic product logic without using any external modules.
     """
+    if not isinstance(num_trajectories,int) or isinstance(num_trajectories,bool) or num_trajectories<=0:
+        raise ValueError('num_trajectories must be a positive int')
+    if not isinstance(steps,int) or isinstance(steps,bool) or steps<=0:
+        raise ValueError('steps must be a positive int')
     pi = 3.141592653589793
     dt = (2.0 * pi) / steps
 
@@ -105,10 +109,10 @@ def evaluate_hopf_holonomy_pure(num_trajectories: int = 1000, steps: int = 500) 
     }
 
 
-# Execute Engine
-results = evaluate_hopf_holonomy_pure(num_trajectories=500, steps=200)
 
-print("=== NON-MODULE OPTIMIZED HOPF ENGINE OUTPUT ===")
-print(f"Total Trajectories Processed : {results['trajectories']}")
-print(f"Integration Steps            : {results['steps']}")
-print(f"Mean S2 Projection Vector Z  : {results['mean_s2_z']}")
+if __name__ == "__main__":
+    results = evaluate_hopf_holonomy_pure(num_trajectories=500, steps=200)
+    print("=== NON-MODULE OPTIMIZED HOPF ENGINE OUTPUT ===")
+    print(f"Total Trajectories Processed : {results['trajectories']}")
+    print(f"Integration Steps            : {results['steps']}")
+    print(f"Mean S2 Projection Vector Z  : {results['mean_s2_z']}")

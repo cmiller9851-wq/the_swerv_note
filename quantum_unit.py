@@ -20,6 +20,8 @@ class QuantumStateEvaluator:
     """
 
     def __init__(self, dim: int = 4):
+        if not isinstance(dim, int) or isinstance(dim, bool) or dim <= 0:
+            raise ValueError('dim must be a positive int')
         self.dim = dim
         # Baseline state: Equal superposition |psi> = 1/sqrt(dim) * [1, 1, 1, 1]
         norm_factor = 1.0 / math.sqrt(dim)
@@ -30,6 +32,8 @@ class QuantumStateEvaluator:
         Applies a deterministic state transformation blending the current state vector
         with incoming phase data, maintaining unit norm (Sum of probabilities = 1.0).
         """
+        if any(not math.isfinite(x) for x in payload_vector):
+            raise ValueError('payload_vector must contain only finite values')
         # Truncate or zero-pad to match Hilbert space dimension
         padded = (payload_vector + [0.0] * self.dim)[: self.dim]
         
