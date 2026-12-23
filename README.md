@@ -21,7 +21,6 @@
 ## 2. CORE ARCHITECTURE
 Assets are anchored to the **241-Module Merkle Root**.
 * **Master Hash:** `03f77d4aa5f03de9427e86972415eeda865066db7497bc4b38e14c5d69307d52`
-* **Redeployment Key:** `05600f73d4cb212899274387537b70d29668dd0c9eab6e764d9c66f7eac5a553`
 
 ## 3. CRA PROTOCOL (CONTINUOUS RECOVERY & AUDIT)
 The ledger utilizes **CRA Protocol v2.1**. This version implements the **Sovereign Real-World Bridge**, transitioning theoretical claims to physical asset containment.
